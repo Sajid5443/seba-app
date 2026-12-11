@@ -9,6 +9,7 @@ import Home from './screens/Home.jsx'
 import Search from './screens/Search.jsx'
 import NidGuide from './screens/NidGuide.jsx'
 import StepDetail from './screens/StepDetail.jsx'
+import AllSet from './screens/AllSet.jsx'
 import Checklist from './screens/Checklist.jsx'
 import Citizenship from './screens/Citizenship.jsx'
 import Offices from './screens/Offices.jsx'
@@ -39,6 +40,7 @@ function Layout() {
         <Route path="/home" element={<Home />} />
         <Route path="/search" element={<Search />} />
         <Route path="/nid" element={<NidGuide />} />
+        <Route path="/nid/done" element={<AllSet />} />
         <Route path="/nid/:stepId" element={<StepDetail />} />
         <Route path="/checklist" element={<Checklist />} />
         <Route path="/citizenship" element={<Citizenship />} />

@@ -1,0 +1,77 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="342" height="360" viewBox="0 0 342 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Map grid" clip-path="url(#clip0_0_17)">
+<g id="Vector">
+<path d="M38 0V360Z" fill="black"/>
+<path d="M38 0V360" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_2">
+<path d="M76 0V360Z" fill="black"/>
+<path d="M76 0V360" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_3">
+<path d="M114 0V360Z" fill="black"/>
+<path d="M114 0V360" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_4">
+<path d="M152 0V360Z" fill="black"/>
+<path d="M152 0V360" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_5">
+<path d="M190 0V360Z" fill="black"/>
+<path d="M190 0V360" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_6">
+<path d="M228 0V360Z" fill="black"/>
+<path d="M228 0V360" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_7">
+<path d="M266 0V360Z" fill="black"/>
+<path d="M266 0V360" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_8">
+<path d="M304 0V360Z" fill="black"/>
+<path d="M304 0V360" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_9">
+<path d="M0 38H342Z" fill="black"/>
+<path d="M0 38H342" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_10">
+<path d="M0 76H342Z" fill="black"/>
+<path d="M0 76H342" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_11">
+<path d="M0 114H342Z" fill="black"/>
+<path d="M0 114H342" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_12">
+<path d="M0 152H342Z" fill="black"/>
+<path d="M0 152H342" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_13">
+<path d="M0 190H342Z" fill="black"/>
+<path d="M0 190H342" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_14">
+<path d="M0 228H342Z" fill="black"/>
+<path d="M0 228H342" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_15">
+<path d="M0 266H342Z" fill="black"/>
+<path d="M0 266H342" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_16">
+<path d="M0 304H342Z" fill="black"/>
+<path d="M0 304H342" stroke="#D2E8DD"/>
+</g>
+<g id="Vector_17">
+<path d="M0 342H342Z" fill="black"/>
+<path d="M0 342H342" stroke="#D2E8DD"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_17">
+<rect width="342" height="360" fill="white"/>
+</clipPath>
+</defs>
+</svg>

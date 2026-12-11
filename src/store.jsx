@@ -41,12 +41,22 @@ export function StoreProvider({ children }) {
       if (vars) Object.entries(vars).forEach(([k, v]) => { s = s.replaceAll(`{${k}}`, v) })
       return s
     }
+    // o(): the same text in the other language, used for the small subtitle under headings (Figma style)
+    const other = state.lang === 'bn' ? 'en' : 'bn'
+    const o = (key, vars) => {
+      const entry = strings[key]
+      let s = entry ? entry[other] ?? entry.en : key
+      if (vars) Object.entries(vars).forEach(([k, v]) => { s = s.replaceAll(`{${k}}`, v) })
+      return s
+    }
     const L = (obj) => (obj ? obj[state.lang] ?? obj.en : '')
     const num = (n) => (state.lang === 'bn' ? bnNum(n) : String(n))
     return {
       ...state,
       set,
       t,
+      o,
+      other,
       L,
       num,
       toggleDoc: (id) => set((s) => ({ docs: { ...s.docs, [id]: !s.docs[id] } })),

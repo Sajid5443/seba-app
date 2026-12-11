@@ -1,69 +1,67 @@
 import { Link } from 'react-router-dom'
-import { Pencil, Type, MapPin, Info, BookOpen, Flag, RotateCcw, ChevronRight, Languages, WifiOff } from 'lucide-react'
+import { Type, MapPin, Info, FileText, AlertTriangle, RotateCcw, ChevronRight, Globe, WifiOff } from 'lucide-react'
 import { useState } from 'react'
 import { useStore } from '../store.jsx'
-import { TopBar, useToast } from '../ui.jsx'
+import { PageTitle, Note, useToast } from '../ui.jsx'
 import { getWard, wardLabel } from '../lib.js'
 
 const REPORT_URL = 'https://github.com/Sajid5443/seba-app/issues/new'
 
+// Figma SB-5.1 · Settings
 export default function Settings() {
   const { t, name, set, lang, textSize, area, num, resetProgress } = useStore()
   const [editing, setEditing] = useState(false)
   const [toast, showToast] = useToast()
   const ward = area ? getWard(area) : null
   const report = `${REPORT_URL}?title=${encodeURIComponent('Wrong information')}&body=${encodeURIComponent('Page / ward:\nWhat is wrong:\nCorrect information (and source):\n')}`
+  const chev = <ChevronRight size={18} color="var(--ink)" />
 
   return (
     <>
-      <TopBar title={t('settings')} back={false} />
-      <div className="page with-tabs">
-        <div className="card row">
-          <div className="logo sm" style={{ background: 'var(--green)', color: '#fff' }}>{(name || 'স').slice(0, 1).toUpperCase()}</div>
+      <PageTitle>{t('settings')}</PageTitle>
+      <div className="page with-tabs" style={{ paddingTop: 12 }}>
+        <div className="card row" style={{ gap: 14 }}>
+          <span className="avatar">{(name || 'S').slice(0, 1).toUpperCase()}</span>
           {editing ? (
-            <form className="row" style={{ flex: 1 }} onSubmit={(e) => { e.preventDefault(); setEditing(false) }}>
+            <form className="row" style={{ flex: 1, gap: 8 }} onSubmit={(e) => { e.preventDefault(); setEditing(false) }}>
               <input className="input" autoFocus value={name} maxLength={40} onChange={(e) => set({ name: e.target.value })} aria-label={t('editName')} />
               <button className="btn primary small" type="submit">OK</button>
             </form>
           ) : (
-            <>
-              <div className="col" style={{ gap: 0, flex: 1 }}><strong>{name || t('helloAnon')}</strong></div>
-              <button className="icon-btn" aria-label={t('editName')} onClick={() => setEditing(true)}><Pencil size={18} /></button>
-            </>
+            <button className="col" style={{ gap: 0, flex: 1, background: 'none', border: 'none', textAlign: 'left', cursor: 'pointer', padding: 0 }} onClick={() => setEditing(true)}>
+              <strong style={{ fontSize: '1.0625em' }}>{name || t('helloAnon')}</strong>
+              <span style={{ color: 'var(--green)', fontWeight: 600, fontSize: '0.8125em' }}>{t('editName')}</span>
+            </button>
           )}
         </div>
 
-        <span className="eyebrow">{t('app')}</span>
-        <div className="card col">
-          <div className="row"><span className="ico sm"><Languages size={18} /></span><strong style={{ flex: 1 }}>{t('language')}</strong></div>
-          <div className="seg">
-            <button className={lang === 'bn' ? 'on' : ''} onClick={() => set({ lang: 'bn' })}>বাংলা</button>
-            <button className={lang === 'en' ? 'on' : ''} onClick={() => set({ lang: 'en' })}>English</button>
-          </div>
-        </div>
-        <div className="card col">
-          <div className="row"><span className="ico sm"><Type size={18} /></span><strong style={{ flex: 1 }}>{t('textSize')}</strong></div>
-          <div className="seg">
-            <button className={textSize === 'normal' ? 'on' : ''} onClick={() => set({ textSize: 'normal' })}>{t('normal')}</button>
-            <button className={textSize === 'large' ? 'on' : ''} onClick={() => set({ textSize: 'large' })} style={{ fontSize: '1.15em' }}>{t('large')}</button>
-          </div>
-        </div>
-        <div className="list">
-          <Link className="list-item" to="/area"><span className="ico sm"><MapPin size={18} /></span>
-            <span className="col" style={{ gap: 0, flex: 1 }}><strong>{t('myArea')}</strong><span className="muted small">{ward ? wardLabel(ward, lang, num) : t('notSet')}</span></span>
-            <ChevronRight size={18} className="muted" /></Link>
-          <button className="list-item" onClick={() => { if (window.confirm(t('resetConfirm'))) { resetProgress(); showToast('✓') } }}>
-            <span className="ico sm amber"><RotateCcw size={18} /></span><strong style={{ flex: 1 }}>{t('resetProgress')}</strong></button>
+        <span className="eyebrow" style={{ marginBottom: -8 }}>{t('app')}</span>
+        <div className="set-list">
+          <button className="set-row" onClick={() => set({ lang: lang === 'bn' ? 'en' : 'bn' })}>
+            <Globe size={20} /><span style={{ flex: 1 }}>{t('language')}</span>
+            <span className={`val ${lang}`}>{lang === 'bn' ? 'বাংলা' : 'English'}</span>{chev}
+          </button>
+          <button className="set-row" onClick={() => set({ textSize: textSize === 'large' ? 'normal' : 'large' })}>
+            <Type size={20} /><span style={{ flex: 1 }}>{t('textSize')}</span>
+            <span className="val">{textSize === 'large' ? t('large') : t('normal')}</span>{chev}
+          </button>
+          <Link className="set-row" to="/area">
+            <MapPin size={20} /><span style={{ flex: 1 }}>{t('myArea')}</span>
+            <span className="val">{ward ? wardLabel(ward, lang, num) : t('notSet')}</span>{chev}
+          </Link>
+          <button className="set-row" onClick={() => { if (window.confirm(t('resetConfirm'))) { resetProgress(); showToast('✓') } }}>
+            <RotateCcw size={20} /><span style={{ flex: 1 }}>{t('resetProgress')}</span>{chev}
+          </button>
         </div>
 
-        <span className="eyebrow">{t('about')}</span>
-        <div className="list">
-          <Link className="list-item" to="/settings/about"><span className="ico sm"><Info size={18} /></span><strong style={{ flex: 1 }}>{t('aboutSeba')}</strong><ChevronRight size={18} className="muted" /></Link>
-          <Link className="list-item" to="/settings/sources"><span className="ico sm"><BookOpen size={18} /></span><strong style={{ flex: 1 }}>{t('sources')}</strong><ChevronRight size={18} className="muted" /></Link>
-          <a className="list-item" href={report} target="_blank" rel="noreferrer"><span className="ico sm"><Flag size={18} /></span><strong style={{ flex: 1 }}>{t('report')}</strong><ChevronRight size={18} className="muted" /></a>
+        <span className="eyebrow" style={{ marginBottom: -8 }}>{t('about')}</span>
+        <div className="set-list">
+          <Link className="set-row" to="/settings/about"><Info size={20} /><span style={{ flex: 1 }}>{t('aboutSeba')}</span>{chev}</Link>
+          <Link className="set-row" to="/settings/sources"><FileText size={20} /><span style={{ flex: 1 }}>{t('sources')}</span>{chev}</Link>
+          <a className="set-row" href={report} target="_blank" rel="noreferrer"><AlertTriangle size={20} /><span style={{ flex: 1 }}>{t('report')}</span>{chev}</a>
         </div>
-        <div className="card soft note"><WifiOff size={18} color="var(--green)" /><span>{t('offlineNote')}</span></div>
-        <p className="muted tiny" style={{ textAlign: 'center' }}>{t('disclaimer')}</p>
+        <Note>{t('disclaimer')}</Note>
+        <div className="card soft note"><WifiOff size={20} /><span>{t('offlineNote')}</span></div>
       </div>
       {toast}
     </>
